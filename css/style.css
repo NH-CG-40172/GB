@@ -1,0 +1,365 @@
+/* ===== Green Berets 装備アンケート ===== */
+:root{
+  --bg:#1a1c15;
+  --bg2:#14160f;
+  --panel:#23261c;
+  --line:#33372a;
+  --card-img:#cfd1bd;
+  --text:#f2f2ea;
+  --muted:#a9ab9c;
+  --accent:#d6e08a;
+  --btn:#3f4630;
+  --mono:'Space Mono',monospace;
+  --display:'Bebas Neue',Impact,'Arial Narrow','Noto Sans JP',sans-serif;
+  --jp:'Noto Sans JP',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#f4f4f2;
+  font-family:var(--jp);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+
+.app{
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  background:var(--bg);
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.25);
+}
+
+/* ---------- 画面切り替え ---------- */
+.screen{display:none}
+.screen.is-active{display:block}
+.screen.enter-right{animation:inRight .55s cubic-bezier(.22,.8,.3,1) both}
+.screen.enter-left{animation:inLeft .55s cubic-bezier(.22,.8,.3,1) both}
+@keyframes inRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes inLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+
+/* ---------- 共通パーツ ---------- */
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.dim{color:var(--muted)}
+.accent{color:var(--accent);font-weight:700}
+.chip{
+  font-size:11px;font-weight:700;color:var(--accent);
+  background:#2e3322;border-radius:3px;padding:3px 8px;white-space:nowrap;
+}
+.tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  border:1px solid rgba(255,255,255,.35);background:rgba(20,22,15,.6);
+  padding:4px 9px;color:#e8e8dc;
+}
+
+/* ---------- ヘッダー ---------- */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 20px;background:var(--bg2);
+  font-family:var(--mono);font-size:11px;letter-spacing:.15em;
+}
+.topbar__brand{display:flex;align-items:center;gap:8px;color:var(--accent)}
+.topbar__edition{color:var(--muted)}
+.sq{width:7px;height:7px;background:var(--accent);display:inline-block}
+
+/* ---------- ヒーロー ---------- */
+.hero{position:relative;height:420px;overflow:hidden}
+.hero--result{height:340px}
+.hero__img{width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.04)}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(26,28,21,0) 30%,rgba(26,28,21,.85) 72%,var(--bg) 100%);
+}
+.hero__tag{position:absolute;top:18px;left:20px;z-index:2}
+.hero__text{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);margin-bottom:6px}
+.hero__title{font-family:var(--display);font-weight:400;font-size:clamp(56px,17vw,84px);line-height:.9;letter-spacing:.01em}
+.hero__sub{font-weight:700;font-size:15px;margin-top:6px}
+.hero__sub--thin{font-weight:400;font-size:14px;color:#ddd}
+.result__title{font-size:clamp(28px,8vw,36px);font-weight:900;letter-spacing:.04em}
+
+/* ---------- 導入 ---------- */
+.intro{padding:28px 20px 26px;border-bottom:1px solid var(--line)}
+.intro__head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.intro h2{font-size:19px;font-weight:900}
+.intro p{font-size:13px;line-height:1.9;color:#cfd0c4}
+
+/* ---------- 設問 ---------- */
+.question{border:none;padding:24px 20px 26px;border-bottom:1px solid var(--line)}
+.question__meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.question__title{font-size:20px;font-weight:900;margin-bottom:16px;float:left;width:100%}
+.question .grid{clear:both}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+
+/* ---------- カード ---------- */
+.card{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--panel);border:1.5px solid transparent;border-radius:4px;
+  overflow:hidden;cursor:pointer;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.card input{position:absolute;opacity:0;pointer-events:none}
+.card__img{position:relative;display:block;aspect-ratio:4/3;background:var(--card-img);overflow:hidden}
+.card__img img{width:100%;height:100%;object-fit:contain;padding:10% 12%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22));transition:transform .35s}
+.card__letter{
+  position:absolute;top:5px;left:7px;z-index:1;
+  font-family:var(--mono);font-size:10px;font-weight:400;color:#555
+}
+.card__foot{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 14px;flex:1}
+.card__foot--col{flex-direction:column;align-items:flex-start;gap:4px}
+.card__name{font-size:14px;font-weight:700}
+.card__name--big{font-family:var(--display);font-size:24px;font-weight:400;letter-spacing:.03em;line-height:1}
+.mini{font-size:9px;color:var(--accent)}
+.card__radio{
+  width:16px;height:16px;border-radius:50%;border:1.5px solid #cfd0c4;flex-shrink:0;
+  position:relative;transition:.2s;
+}
+.card__radio::after{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg);
+  transform:scale(0);transition:transform .2s;
+}
+@media (hover:hover){
+  .card:not(.card--result):hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+  .card:not(.card--result):hover .card__img img{transform:scale(1.05)}
+}
+.card input:focus-visible ~ .card__foot{outline:2px solid var(--accent);outline-offset:-2px}
+.card:has(input:checked){border-color:var(--accent)}
+.card:has(input:checked) .card__radio{background:var(--accent);border-color:var(--accent)}
+.card:has(input:checked) .card__radio::after{transform:scale(1)}
+.card.is-checked{border-color:var(--accent)}
+.card.is-checked .card__radio{background:var(--accent);border-color:var(--accent)}
+.card.is-checked .card__radio::after{transform:scale(1)}
+.card--result{cursor:default}
+
+/* ---------- 送信エリア ---------- */
+.submit-area{padding:22px 20px 18px}
+.submit-area__status{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cfd0c4;margin-bottom:12px;gap:10px}
+.submit-area__status b{color:var(--accent)}
+.btn{
+  width:100%;border:none;border-radius:4px;padding:16px;
+  font-size:14px;font-weight:700;letter-spacing:.06em;transition:.25s;
+}
+.btn--submit{background:var(--btn);color:#e8e8dc}
+.btn--submit:disabled{opacity:.55;cursor:not-allowed}
+.btn--submit:not(:disabled){background:var(--accent);color:#1a1c15}
+.btn--submit:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn--back{background:var(--accent);color:#1a1c15}
+.btn--back:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---------- 結果 ---------- */
+.result{padding:24px 20px 28px;border-top:1px solid var(--line)}
+.result .question__title{float:none;margin-bottom:12px}
+.comment{
+  background:#2e3322;color:var(--accent);
+  font-size:13px;font-weight:700;padding:9px 12px;border-radius:3px;margin-bottom:14px;
+}
+.comment.pop{animation:pop .5s .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.result .card{animation:up .5s both}
+.result .card:nth-child(1){animation-delay:.45s}
+.result .card:nth-child(2){animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.result-bottom{background:var(--bg2);padding:22px 20px 18px}
+.note{font-size:12px;color:var(--muted);margin-bottom:14px}
+
+/* ---------- フッター ---------- */
+.footer{display:flex;justify-content:space-between;padding:14px 20px 18px;font-size:10px;background:var(--bg2)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* =========================================================
+   MILITARY FX
+   ========================================================= */
+
+/* --- 走査線＋ノイズ --- */
+.scanlines{
+  position:absolute;inset:0;z-index:50;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.12) 2px 3px);
+  mix-blend-mode:multiply;
+}
+.scanlines::after{
+  content:"";position:absolute;left:0;right:0;height:120px;top:-120px;
+  background:linear-gradient(to bottom,transparent,rgba(214,224,138,.06),transparent);
+  animation:scanMove 6s linear infinite;
+}
+@keyframes scanMove{to{top:100%}}
+
+/* --- 起動シーケンス --- */
+.boot{
+  position:fixed;inset:0;z-index:100;background:#0d0f09;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .5s, visibility .5s;
+}
+.boot.is-done{opacity:0;visibility:hidden}
+.boot__inner{width:min(320px,80vw);text-align:left}
+.boot__radar{
+  width:120px;height:120px;margin:0 auto 22px;border-radius:50%;position:relative;overflow:hidden;
+  border:1px solid rgba(214,224,138,.5);
+  background:
+    radial-gradient(circle,transparent 29%,rgba(214,224,138,.25) 30%,transparent 31%,transparent 59%,rgba(214,224,138,.25) 60%,transparent 61%),
+    linear-gradient(rgba(214,224,138,.2),rgba(214,224,138,.2)) center/1px 100% no-repeat,
+    linear-gradient(rgba(214,224,138,.2),rgba(214,224,138,.2)) center/100% 1px no-repeat;
+}
+.boot__sweep{
+  position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(214,224,138,.55),transparent 25%);
+  animation:spin 1.6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boot__log{
+  font-family:var(--mono);font-size:11px;line-height:1.8;color:var(--accent);
+  min-height:120px;white-space:pre-wrap;letter-spacing:.06em;
+}
+.boot__bar{height:3px;background:#2a2e20;margin-top:12px;overflow:hidden}
+.boot__bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+/* --- 送信中オーバーレイ --- */
+.transmit{
+  position:fixed;inset:0;z-index:90;background:rgba(13,15,9,.92);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:.3s;
+}
+.transmit.is-on{opacity:1;visibility:visible}
+.transmit__box{width:min(300px,80vw);border:1px solid rgba(214,224,138,.4);padding:22px;position:relative}
+.transmit__box::before,.transmit__box::after{
+  content:"";position:absolute;width:14px;height:14px;border:2px solid var(--accent);
+}
+.transmit__box::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.transmit__box::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+.transmit__label{font-family:var(--mono);color:var(--accent);font-size:14px;letter-spacing:.25em;margin-bottom:14px}
+.blink{animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.transmit__wave{display:flex;gap:4px;align-items:center;height:40px;margin-bottom:10px}
+.transmit__wave i{flex:1;background:var(--accent);height:20%;animation:wave .7s ease-in-out infinite alternate}
+.transmit__wave i:nth-child(2n){animation-delay:-.2s}
+.transmit__wave i:nth-child(3n){animation-delay:-.45s}
+.transmit__wave i:nth-child(5n){animation-delay:-.1s}
+@keyframes wave{to{height:100%}}
+
+/* --- ヒーロー：ゆっくりズーム＋暗視フリッカー --- */
+.hero__img{animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-2%,-1%)}}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:rgba(120,160,60,.08);animation:flicker 4s infinite;
+}
+@keyframes flicker{0%,100%{opacity:.4}48%{opacity:.4}50%{opacity:.9}52%{opacity:.3}54%{opacity:.7}}
+
+/* --- HUD --- */
+.hud{position:absolute;inset:14px;z-index:2;pointer-events:none}
+.hud__c{position:absolute;width:18px;height:18px;border:1.5px solid rgba(214,224,138,.75)}
+.hud__c.tl{top:0;left:0;border-right:none;border-bottom:none}
+.hud__c.tr{top:0;right:0;border-left:none;border-bottom:none}
+.hud__c.bl{bottom:0;left:0;border-right:none;border-top:none;opacity:0}
+.hud__c.br{bottom:0;right:0;border-left:none;border-top:none;opacity:0}
+.hud__reticle{
+  position:absolute;top:34%;left:62%;width:54px;height:54px;border-radius:50%;
+  border:1px solid rgba(214,224,138,.7);
+  animation:reticle 7s ease-in-out infinite;
+}
+.hud__reticle::before,.hud__reticle::after{content:"";position:absolute;background:rgba(214,224,138,.7)}
+.hud__reticle::before{left:50%;top:-10px;bottom:-10px;width:1px}
+.hud__reticle::after{top:50%;left:-10px;right:-10px;height:1px}
+@keyframes reticle{
+  0%{top:34%;left:62%}25%{top:22%;left:30%}50%{top:40%;left:18%}75%{top:26%;left:70%}100%{top:34%;left:62%}
+}
+.hud__coord{position:absolute;top:30px;right:0;font-size:9px;color:var(--accent);opacity:.85}
+.hud__rec{position:absolute;top:2px;right:26px;font-size:10px;color:#ff5b4a;display:flex;align-items:center;gap:5px}
+.hud__rec i{width:7px;height:7px;border-radius:50%;background:#ff5b4a;animation:blink 1s steps(1) infinite}
+.hero--result .hud__reticle{display:none}
+
+/* --- タイトルのグリッチ --- */
+.glitch{position:relative}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;left:0;top:0;width:100%;
+  overflow:hidden;clip-path:inset(0 0 100% 0);
+}
+.glitch::before{color:var(--accent);transform:translateX(-3px);animation:glitchA 5s infinite steps(1)}
+.glitch::after{color:#7fa35a;transform:translateX(3px);animation:glitchB 5s infinite steps(1)}
+@keyframes glitchA{0%,90%,100%{clip-path:inset(0 0 100% 0)}91%{clip-path:inset(10% 0 60% 0)}93%{clip-path:inset(55% 0 20% 0)}95%{clip-path:inset(30% 0 45% 0)}}
+@keyframes glitchB{0%,90%,100%{clip-path:inset(0 0 100% 0)}92%{clip-path:inset(70% 0 5% 0)}94%{clip-path:inset(20% 0 65% 0)}96%{clip-path:inset(45% 0 35% 0)}}
+
+/* --- ヒーロー文字の出現 --- */
+.hero__text > *{opacity:0;transform:translateY(14px)}
+.is-ready .hero__text > *{animation:up .6s forwards}
+.is-ready .hero__text > *:nth-child(2){animation-delay:.12s}
+.is-ready .hero__text > *:nth-child(3){animation-delay:.24s}
+
+/* --- スクロールで出現 --- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.22,.8,.3,1)}
+.reveal.is-in{opacity:1;transform:none}
+.reveal .card{opacity:0;transform:translateY(20px) scale(.97);transition:opacity .5s,transform .5s,border-color .2s,box-shadow .2s}
+.reveal.is-in .card{opacity:1;transform:none}
+.reveal.is-in .card:nth-child(2){transition-delay:.08s,.08s,0s,0s}
+.reveal.is-in .card:nth-child(3){transition-delay:.16s,.16s,0s,0s}
+.reveal.is-in .card:nth-child(4){transition-delay:.24s,.24s,0s,0s}
+
+/* --- ロックオン表示（選択時） --- */
+.lock{position:absolute;inset:8px;z-index:2;pointer-events:none;opacity:0;transform:scale(1.25);transition:.3s cubic-bezier(.3,1.5,.5,1)}
+.lock i{position:absolute;width:14px;height:14px;border:2px solid #b8451f}
+.lock i:nth-child(1){top:0;left:0;border-right:none;border-bottom:none}
+.lock i:nth-child(2){top:0;right:0;border-left:none;border-bottom:none}
+.lock i:nth-child(3){bottom:0;left:0;border-right:none;border-top:none}
+.lock i:nth-child(4){bottom:0;right:0;border-left:none;border-top:none}
+.lock b{
+  position:absolute;left:50%;bottom:4px;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:#fff;background:#b8451f;padding:2px 6px;
+}
+.card.is-checked .lock{opacity:1;transform:none;animation:lockBlink .9s 1}
+@keyframes lockBlink{0%,40%,80%{opacity:1}20%,60%{opacity:.2}}
+.card.is-checked .card__img::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,rgba(214,224,138,.35),transparent);
+  height:30%;animation:scanCard 1s ease-out 1 forwards;
+}
+@keyframes scanCard{from{top:-30%}to{top:100%}}
+.card--result .lock{display:none}
+
+/* カードのホバーで照準 */
+@media (hover:hover){
+  .card:not(.card--result){cursor:crosshair}
+}
+
+/* --- 送信ボタン：準備完了で点滅＆光が走る --- */
+.btn--submit{position:relative;overflow:hidden}
+.btn--submit:not(:disabled)::after{
+  content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:shine 2.2s ease-in-out infinite;
+}
+@keyframes shine{60%,100%{left:130%}}
+.btn--submit.ready{animation:readyPulse .5s 1}
+@keyframes readyPulse{50%{transform:scale(1.04)}}
+
+/* --- カウンター --- */
+#count{display:inline-block}
+#count.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.6);color:#fff}}
+
+/* --- MISSION COMPLETE スタンプ --- */
+.stamp{
+  position:absolute;z-index:3;top:62px;right:18px;
+  font-family:var(--display);font-size:22px;line-height:1;text-align:center;letter-spacing:.06em;
+  color:#c9512a;border:3px double #c9512a;padding:6px 10px;transform:rotate(-12deg);
+  opacity:0;mix-blend-mode:screen;
+}
+.stamp.hit{animation:stamp .45s .9s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(2.6)}to{opacity:.9;transform:rotate(-12deg) scale(1)}}
+
+/* --- タイプライター --- */
+.type.typing::after{content:"▌";color:var(--accent);animation:blink .6s steps(1) infinite;margin-left:2px}
+
+/* 減らしたい人向け */
+@media (prefers-reduced-motion:reduce){
+  .boot{display:none}
+  .reveal,.reveal .card,.hero__text > *{opacity:1!important;transform:none!important}
+}

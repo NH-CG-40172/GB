@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Berets｜装備アンケート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 起動シーケンス -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__inner">
+      <div class="boot__radar"><span class="boot__sweep"></span></div>
+      <pre class="boot__log" id="boot-log"></pre>
+      <div class="boot__bar"><span id="boot-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- 送信中オーバーレイ -->
+  <div class="transmit" id="transmit" aria-hidden="true">
+    <div class="transmit__box">
+      <p class="transmit__label">TRANSMITTING<span class="blink">_</span></p>
+      <div class="transmit__wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="transmit__freq mono" id="freq">FREQ 0.000 MHz</p>
+      <div class="boot__bar"><span id="tx-bar"></span></div>
+    </div>
+  </div>
+
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ================= SCREEN 1：アンケート ================= -->
+  <section class="screen is-active" id="screen-survey" aria-labelledby="survey-title">
+
+    <header class="topbar">
+      <span class="topbar__brand"><i class="sq"></i>FIELD SURVEY</span>
+      <span class="topbar__edition">GEAR EDITION / 01</span>
+    </header>
+
+    <div class="hero">
+      <img src="img/hero.jpg" alt="森の中のグリーンベレー隊員" class="hero__img">
+      <div class="hud" aria-hidden="true">
+        <span class="hud__c tl"></span><span class="hud__c tr"></span><span class="hud__c bl"></span><span class="hud__c br"></span>
+        <span class="hud__reticle"></span>
+        <span class="hud__coord mono" data-coord>N 35°10'12" / E 136°54'23"</span>
+        <span class="hud__rec mono"><i></i>REC</span>
+      </div>
+      <span class="tag hero__tag">01 / FIELD PORTRAIT</span>
+      <div class="hero__text">
+        <p class="eyebrow">U.S. ARMY SPECIAL FORCES</p>
+        <h1 class="hero__title glitch" id="survey-title" data-text="GREEN BERETS">GREEN BERETS</h1>
+        <p class="hero__sub">グリーンベレー 装備アンケート</p>
+      </div>
+    </div>
+
+    <div class="intro reveal">
+      <div class="intro__head">
+        <h2>あなたなら、どの装備を選ぶ？</h2>
+        <span class="chip">全2問</span>
+      </div>
+      <p>再現に使いたいプレートキャリアと無線機を、<br>それぞれ1点ずつ選んでください。</p>
+    </div>
+
+    <form id="survey-form" novalidate>
+
+      <!-- Q1 -->
+      <fieldset class="question reveal" data-q="carrier">
+        <div class="question__meta">
+          <span class="mono">01 / PLATE CARRIER</span>
+          <span class="chip">1つ選択</span>
+        </div>
+        <legend class="question__title">プレートキャリア</legend>
+        <div class="grid">
+          <label class="card">
+            <input type="radio" name="carrier" value="LV120">
+            <span class="card__img"><span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b>TARGET LOCKED</b></span><b class="card__letter">A</b><img src="img/lv120.png" alt="LV120"></span>
+            <span class="card__foot"><span class="card__name">LV120</span><span class="card__radio"></span></span>
+          </label>
+          <label class="card">
+            <input type="radio" name="carrier" value="JPC2.0">
+            <span class="card__img"><span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b>TARGET LOCKED</b></span><b class="card__letter">B</b><img src="img/jpc2.png" alt="JPC2.0"></span>
+            <span class="card__foot"><span class="card__name">JPC2.0</span><span class="card__radio"></span></span>
+          </label>
+          <label class="card">
+            <input type="radio" name="carrier" value="AVS MVAB">
+            <span class="card__img"><span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b>TARGET LOCKED</b></span><b class="card__letter">C</b><img src="img/avs.png" alt="AVS MVAB"></span>
+            <span class="card__foot"><span class="card__name">AVS MVAB</span><span class="card__radio"></span></span>
+          </label>
+          <label class="card">
+            <input type="radio" name="carrier" value="FCPC V5">
+            <span class="card__img"><span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b>TARGET LOCKED</b></span><b class="card__letter">D</b><img src="img/fcpc.png" alt="FCPC V5"></span>
+            <span class="card__foot"><span class="card__name">FCPC V5</span><span class="card__radio"></span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Q2 -->
+      <fieldset class="question reveal" data-q="radio">
+        <div class="question__meta">
+          <span class="mono">02 / RADIO</span>
+          <span class="chip">1つ選択</span>
+        </div>
+        <legend class="question__title">無線機</legend>
+        <div class="grid">
+          <label class="card">
+            <input type="radio" name="radio" value="PRC163">
+            <span class="card__img"><span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b>TARGET LOCKED</b></span><b class="card__letter">A</b><img src="img/prc163.png" alt="PRC163"></span>
+            <span class="card__foot"><span class="card__name card__name--big">PRC163</span><span class="card__radio"></span></span>
+          </label>
+          <label class="card">
+            <input type="radio" name="radio" value="MPU5">
+            <span class="card__img"><span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b>TARGET LOCKED</b></span><b class="card__letter">B</b><img src="img/mpu5.png" alt="MPU5"></span>
+            <span class="card__foot"><span class="card__name card__name--big">MPU5</span><span class="card__radio"></span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="submit-area reveal">
+        <div class="submit-area__status">
+          <span>各カテゴリから1つ選択してください</span>
+          <span class="mono"><b id="count">0</b> / 2 <span class="dim">選択済み</span></span>
+        </div>
+        <button type="submit" class="btn btn--submit" id="submit-btn" disabled>回答を送信 →</button>
+      </div>
+    </form>
+
+    <footer class="footer mono"><span>FIELD SURVEY</span><span>GEAR EDITION / 01</span></footer>
+  </section>
+
+  <!-- ================= SCREEN 2：結果 ================= -->
+  <section class="screen" id="screen-result" aria-labelledby="result-title" aria-live="polite">
+
+    <header class="topbar">
+      <span class="topbar__brand"><i class="sq"></i>FIELD SURVEY</span>
+      <span class="topbar__edition">GEAR EDITION / 01</span>
+    </header>
+
+    <div class="hero hero--result">
+      <img src="img/hero.jpg" alt="" class="hero__img">
+      <span class="tag hero__tag">✓ SURVEY COMPLETE</span>
+      <span class="stamp" id="stamp">MISSION<br>COMPLETE</span>
+      <div class="hero__text">
+        <p class="eyebrow">GREEN BERETS / GEAR SURVEY</p>
+        <h1 class="result__title" id="result-title">回答が完了しました</h1>
+        <p class="hero__sub hero__sub--thin">ご回答ありがとうございました。</p>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="question__meta">
+        <span class="mono">03 / YOUR SELECTION</span>
+        <span class="mono"><span class="dim">表示数</span> <b class="accent">02 ITEMS</b></span>
+      </div>
+      <h2 class="question__title"><span class="type" data-type="あなたが選んだ装備">あなたが選んだ装備</span></h2>
+
+      <p class="comment" id="comment">ナウくていいね！</p>
+
+      <div class="grid">
+        <div class="card card--result">
+          <span class="card__img"><span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b>TARGET LOCKED</b></span><img id="res-carrier-img" src="img/lv120.png" alt=""></span>
+          <span class="card__foot card__foot--col">
+            <span class="mono mini">01 / PLATE CARRIER</span>
+            <span class="card__name card__name--big" id="res-carrier">LV120</span>
+          </span>
+        </div>
+        <div class="card card--result">
+          <span class="card__img"><span class="lock" aria-hidden="true"><i></i><i></i><i></i><i></i><b>TARGET LOCKED</b></span><img id="res-radio-img" src="img/prc163.png" alt=""></span>
+          <span class="card__foot card__foot--col">
+            <span class="mono mini">02 / RADIO</span>
+            <span class="card__name card__name--big" id="res-radio">PRC163</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-bottom">
+      <p class="note">プレビューのため、回答は保存されません。</p>
+      <button type="button" class="btn btn--back" id="back-btn">← 選択内容を見直す</button>
+    </div>
+
+    <footer class="footer mono"><span>FIELD SURVEY</span><span>GEAR EDITION / 01</span></footer>
+  </section>
+
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
